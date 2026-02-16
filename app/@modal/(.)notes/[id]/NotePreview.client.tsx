@@ -25,6 +25,8 @@ export default function NotesPreviewClient() {
     router.back();
   };
 
+  if (isLoading) return <p>Loading, please wait...</p>;
+
   if (error || !note) return <p>Something went wrong.</p>;
 
   return (

@@ -9,19 +9,20 @@ import SearchBox from '@/components/SearchBox/SearchBox';
 import { fetchNotes } from '@/lib/api';
 import { NoteTag } from '@/types/note';
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
-import { useParams } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import toast, { Toaster } from 'react-hot-toast';
 import { useDebouncedCallback } from 'use-debounce';
 import css from './NotesPage.module.css';
 
-export default function NotesClientByTag() {
+interface NotesClientByTagProps {
+  tag: string;
+}
+
+export default function NotesClientByTag({ tag }: NotesClientByTagProps) {
   const [searchQuery, setSearchQuery] = useState('');
   const [page, setPage] = useState(1);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [inputValue, setInputValue] = useState('');
-  const { slug } = useParams<{ slug: string[] }>();
-  const tag = slug[0];
 
   const { data, isLoading, isError } = useQuery({
     queryKey: ['notes', searchQuery, page, tag],
