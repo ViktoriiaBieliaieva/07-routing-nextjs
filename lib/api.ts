@@ -1,6 +1,6 @@
 import axios from 'axios';
 import type Note from '../types/note';
-import type { NoteId } from '../types/note';
+import type { NoteId, NoteTag } from '../types/note';
 
 const myKey = process.env.NEXT_PUBLIC_NOTEHUB_TOKEN;
 
@@ -11,12 +11,17 @@ interface FetchNotesResponse {
 
 axios.defaults.baseURL = 'https://notehub-public.goit.study/api';
 
-export async function fetchNotes(value: string, page: number): Promise<FetchNotesResponse> {
+export async function fetchNotes(
+  value: string,
+  page: number,
+  tag?: NoteTag
+): Promise<FetchNotesResponse> {
   const { data } = await axios.get<FetchNotesResponse>('/notes', {
     params: {
       search: value,
       page: page,
       perPage: 12,
+      tag,
     },
     headers: {
       Authorization: `Bearer ${myKey}`,

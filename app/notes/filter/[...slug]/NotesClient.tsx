@@ -1,27 +1,32 @@
 'use client';
 
-import { useQuery, keepPreviousData } from '@tanstack/react-query';
+import Loading from '@/app/loading';
+import Modal from '@/components/Modal/Modal';
+import NoteForm from '@/components/NoteForm/NoteForm';
+import NoteList from '@/components/NoteList/NoteList';
+import Pagination from '@/components/Pagination/Pagination';
+import SearchBox from '@/components/SearchBox/SearchBox';
 import { fetchNotes } from '@/lib/api';
-import css from './NotesPage.module.css';
+import { NoteTag } from '@/types/note';
+import { keepPreviousData, useQuery } from '@tanstack/react-query';
+import { useParams } from 'next/navigation';
 import { useEffect, useState } from 'react';
+import toast, { Toaster } from 'react-hot-toast';
 import { useDebouncedCallback } from 'use-debounce';
-import { Toaster, toast } from 'react-hot-toast';
-import Pagination from '../../components/Pagination/Pagination';
-import SearchBox from '../../components/SearchBox/SearchBox';
-import Modal from '../../components/Modal/Modal';
-import NoteForm from '../../components/NoteForm/NoteForm';
-import NoteList from '../../components/NoteList/NoteList';
-import Loading from '../loading';
+import css from './NotesPage.module.css';
 
-const NotesClient = () => {
+export default function NotesClientByTag() {
   const [searchQuery, setSearchQuery] = useState('');
   const [page, setPage] = useState(1);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [inputValue, setInputValue] = useState('');
+  const { slug } = useParams<{ slug: string[] }>();
+  const tag = slug[0];
 
   const { data, isLoading, isError } = useQuery({
-    queryKey: ['notes', searchQuery, page],
-    queryFn: () => fetchNotes(searchQuery, page),
+    queryKey: ['notes', searchQuery, page, tag],
+    queryFn: () =>
+      tag === 'all' ? fetchNotes(searchQuery, page) : fetchNotes(searchQuery, page, tag as NoteTag),
     placeholderData: keepPreviousData,
     refetchOnMount: false,
   });
@@ -68,6 +73,4 @@ const NotesClient = () => {
       {data && data.notes.length > 0 && <NoteList notes={data.notes} />}
     </div>
   );
-};
-
-export default NotesClient;
+}
