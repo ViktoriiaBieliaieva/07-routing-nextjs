@@ -1,7 +1,7 @@
 // app/notes/filter/[...slug]/page.tsx
 import { fetchNotes } from '@/lib/api';
 import { dehydrate, HydrationBoundary, QueryClient } from '@tanstack/react-query';
-import NotesClient from './NotesClient';
+import NotesClient from './Notes.client';
 import { NoteTag } from '@/types/note';
 
 interface NotesByTagProps {
